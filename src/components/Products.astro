@@ -1,0 +1,180 @@
+---
+const products = [
+  {
+    name: 'Panes Artesanales',
+    description: 'Pan campesino, baguettes, ciabatta y mas. Horneados cada manana con masa madre y harinas selectas.',
+    price: 'Desde $3.500',
+    icon: '&#127838;',
+    tag: 'Mas vendido',
+  },
+  {
+    name: 'Pasteles Clasicos',
+    description: 'Torta de chocolate, tres leches, cheesecake y nuestras creaciones de temporada. Puro placer.',
+    price: 'Desde $25.000',
+    icon: '&#127856;',
+    tag: 'Favorito',
+  },
+  {
+    name: 'Tortas Personalizadas',
+    description: 'Disena la torta de tus suenos para bodas, cumpleanos, bautizos o cualquier celebracion especial.',
+    price: 'Desde $65.000',
+    icon: '&#127874;',
+    tag: 'Pedido especial',
+  },
+  {
+    name: 'Galletas Artesanales',
+    description: 'Galletas de mantequilla, avena con chips, alfajores y nuestras famosas galletas de jengibre.',
+    price: 'Desde $1.800',
+    icon: '&#127850;',
+    tag: '',
+  },
+  {
+    name: 'Empanadas',
+    description: 'Empanadas de carne, pollo, queso y champiñones. Masa crujiente hecha a mano, relleno generoso.',
+    price: 'Desde $2.500',
+    icon: '&#129368;',
+    tag: 'Recien horneadas',
+  },
+  {
+    name: 'Postres Finos',
+    description: 'Eclairs, tartaletas de frutas, mousse de maracuya, tiramisu y nuestro brownie de la casa.',
+    price: 'Desde $5.500',
+    icon: '&#127857;',
+    tag: 'Nuevo',
+  },
+];
+---
+
+<section class="products" id="productos">
+  <div class="container">
+    <h2 class="section-title">Nuestros Productos</h2>
+    <hr class="section-divider" />
+    <p class="section-subtitle">Hechos con los mejores ingredientes y todo el amor de nuestra familia</p>
+
+    <div class="products-grid">
+      {products.map((product, i) => (
+        <article class="product-card" style={`animation-delay: ${i * 0.1}s`}>
+          {product.tag && <span class="product-tag">{product.tag}</span>}
+          <div class="product-icon" set:html={product.icon} />
+          <h3 class="product-name">{product.name}</h3>
+          <p class="product-desc">{product.description}</p>
+          <div class="product-footer">
+            <span class="product-price">{product.price}</span>
+            <a href="#pedidos" class="product-order">Pedir &rarr;</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .products {
+    padding: 6rem 0;
+    background: var(--warm-white);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative;
+    transition: all var(--transition);
+    border: 1px solid rgba(212, 165, 116, 0.15);
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(212, 165, 116, 0.35);
+  }
+
+  .product-tag {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--light);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .product-icon {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    background: var(--cream);
+    border-radius: 16px;
+  }
+
+  .product-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--dark);
+  }
+
+  .product-desc {
+    font-size: 0.92rem;
+    color: #6B5B50;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(212, 165, 116, 0.2);
+  }
+
+  .product-price {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--primary);
+  }
+
+  .product-order {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    background: rgba(139, 69, 19, 0.08);
+    transition: all var(--transition);
+  }
+
+  .product-order:hover {
+    background: var(--primary);
+    color: var(--light);
+  }
+
+  @media (max-width: 768px) {
+    .products {
+      padding: 4rem 0;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+  }
+</style>

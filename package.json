@@ -1,0 +1,15 @@
+{
+  "name": "horno-de-mama",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Horno de Mama - Panaderia y Pasteleria Artesanal",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.5.5"
+  }
+}

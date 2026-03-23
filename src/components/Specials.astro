@@ -1,0 +1,191 @@
+---
+const specials = [
+  {
+    name: 'Pan de Guayaba y Queso',
+    description: 'Nuestro pan artesanal relleno de bocadillo de guayaba y queso campesino derretido. Perfecto para la merienda o el desayuno del fin de semana.',
+    originalPrice: '$6.500',
+    specialPrice: '$4.900',
+    badge: '-25%',
+    icon: '&#127838;',
+  },
+  {
+    name: 'Torta Selva Negra',
+    description: 'Tres capas de bizcocho de chocolate, crema chantilly, cerezas frescas y virutas de chocolate belga. Un clasico irresistible para compartir.',
+    originalPrice: '$48.000',
+    specialPrice: '$38.500',
+    badge: '-20%',
+    icon: '&#127856;',
+  },
+  {
+    name: 'Caja de Alfajores x12',
+    description: 'Doce alfajores artesanales de maicena rellenos de dulce de leche, banados en chocolate blanco y espolvoreados con coco rallado.',
+    originalPrice: '$22.000',
+    specialPrice: '$16.500',
+    badge: '-25%',
+    icon: '&#127850;',
+  },
+];
+---
+
+<section class="specials" id="especiales">
+  <div class="container">
+    <h2 class="section-title" style="color: var(--light)">Especiales de la Semana</h2>
+    <hr class="section-divider" />
+    <p class="section-subtitle" style="color: var(--accent-light)">Ofertas frescas que cambian cada semana. ¡No te las pierdas!</p>
+
+    <div class="specials-grid">
+      {specials.map((item, i) => (
+        <article class="special-card" style={`animation-delay: ${i * 0.15}s`}>
+          <div class="special-badge">{item.badge}</div>
+          <div class="special-icon" set:html={item.icon} />
+          <h3 class="special-name">{item.name}</h3>
+          <p class="special-desc">{item.description}</p>
+          <div class="special-pricing">
+            <span class="price-original">{item.originalPrice}</span>
+            <span class="price-special">{item.specialPrice}</span>
+          </div>
+          <a href="#pedidos" class="btn btn-primary special-btn">Pedir Ahora</a>
+        </article>
+      ))}
+    </div>
+
+    <p class="specials-note">
+      &#128197; Los especiales estan disponibles de lunes a sabado mientras duren existencias.
+      ¡Reserva el tuyo con anticipacion!
+    </p>
+  </div>
+</section>
+
+<style>
+  .specials {
+    padding: 6rem 0;
+    background: linear-gradient(145deg, var(--dark) 0%, #5D3A1A 50%, var(--primary) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .specials::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .specials .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .specials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .special-card {
+    background: rgba(255, 248, 240, 0.07);
+    border: 1px solid rgba(212, 165, 116, 0.2);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    transition: all var(--transition);
+    backdrop-filter: blur(8px);
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .special-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 248, 240, 0.12);
+    border-color: rgba(212, 165, 116, 0.4);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .special-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: linear-gradient(135deg, #E74C3C, #C0392B);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    font-family: var(--font-heading);
+  }
+
+  .special-icon {
+    font-size: 3.2rem;
+    margin-bottom: 1.2rem;
+    display: inline-block;
+  }
+
+  .special-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--light);
+    margin-bottom: 0.8rem;
+  }
+
+  .special-desc {
+    font-size: 0.92rem;
+    color: rgba(255, 248, 240, 0.7);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .special-pricing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .price-original {
+    font-size: 1rem;
+    color: rgba(255, 248, 240, 0.45);
+    text-decoration: line-through;
+  }
+
+  .price-special {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .special-btn {
+    width: 100%;
+    text-align: center;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  .special-btn:hover {
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+  }
+
+  .specials-note {
+    text-align: center;
+    color: rgba(255, 248, 240, 0.6);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .specials {
+      padding: 4rem 0;
+    }
+
+    .specials-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

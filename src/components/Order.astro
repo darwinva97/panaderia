@@ -1,0 +1,313 @@
+---
+---
+
+<section class="order" id="pedidos">
+  <div class="container">
+    <h2 class="section-title">Haz Tu Pedido</h2>
+    <hr class="section-divider" />
+    <p class="section-subtitle">¿Torta personalizada, pedido para eventos o tus favoritos de siempre? ¡Escribenos!</p>
+
+    <div class="order-inner">
+      <div class="order-info">
+        <h3 class="order-info-title">¿Como funciona?</h3>
+
+        <div class="order-steps">
+          <div class="order-step">
+            <span class="step-number">1</span>
+            <div>
+              <strong>Llena el formulario</strong>
+              <p>Cuentanos que necesitas, para cuando y cualquier detalle especial.</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <span class="step-number">2</span>
+            <div>
+              <strong>Confirmacion</strong>
+              <p>Te contactamos en menos de 2 horas para confirmar disponibilidad y precio final.</p>
+            </div>
+          </div>
+          <div class="order-step">
+            <span class="step-number">3</span>
+            <div>
+              <strong>¡Listo para recoger!</strong>
+              <p>Horneamos tu pedido con amor y te avisamos cuando este listo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-contact">
+          <h4>Contacto directo</h4>
+          <div class="contact-item">
+            <span>&#128222;</span>
+            <span>+57 301 234 5678</span>
+          </div>
+          <div class="contact-item">
+            <span>&#128231;</span>
+            <span>pedidos@hornodmama.com</span>
+          </div>
+          <div class="contact-item">
+            <span>&#128205;</span>
+            <span>Calle 45 #12-30, Barrio La Candelaria</span>
+          </div>
+          <div class="contact-item">
+            <span>&#128336;</span>
+            <span>Lun-Sab: 6:00am - 8:00pm | Dom: 7:00am - 2:00pm</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="order-form" id="orderForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nombre completo *</label>
+            <input type="text" id="name" name="name" required placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefono *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+57 300 000 0000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electronico</label>
+          <input type="email" id="email" name="email" placeholder="tu@correo.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="product">¿Que te gustaria pedir? *</label>
+          <select id="product" name="product" required>
+            <option value="" disabled selected>Selecciona una opcion</option>
+            <option value="pan">Panes Artesanales</option>
+            <option value="pastel">Pasteles Clasicos</option>
+            <option value="torta">Torta Personalizada</option>
+            <option value="galletas">Galletas Artesanales</option>
+            <option value="empanadas">Empanadas</option>
+            <option value="postres">Postres Finos</option>
+            <option value="especial">Especial de la Semana</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Fecha de entrega</label>
+            <input type="date" id="date" name="date" />
+          </div>
+          <div class="form-group">
+            <label for="quantity">Cantidad</label>
+            <input type="number" id="quantity" name="quantity" min="1" placeholder="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="details">Detalles del pedido *</label>
+          <textarea id="details" name="details" rows="4" required
+            placeholder="Describe tu pedido: sabores, tamano, decoracion, ingredientes especiales, alergias..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary order-submit">
+          &#128140; Enviar Pedido
+        </button>
+        <p class="form-note">* Te responderemos en menos de 2 horas en horario laboral.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .order {
+    padding: 6rem 0;
+    background: var(--cream);
+  }
+
+  .order-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .order-info-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+  }
+
+  .order-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .order-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background: var(--primary);
+    color: var(--light);
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .order-step strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .order-step p {
+    font-size: 0.88rem;
+    color: #6B5B50;
+    line-height: 1.6;
+  }
+
+  .order-contact h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.92rem;
+    color: #5C4A40;
+    margin-bottom: 0.7rem;
+  }
+
+  .contact-item span:first-child {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .order-form {
+    background: white;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(212, 165, 116, 0.15);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid rgba(212, 165, 116, 0.3);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    color: var(--dark);
+    background: var(--warm-white);
+    transition: all var(--transition);
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+    background: white;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: #B8A89E;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .order-submit {
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.1rem;
+    border: none;
+    margin-top: 0.5rem;
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #9E8E84;
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .order {
+      padding: 4rem 0;
+    }
+
+    .order-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .order-form {
+      padding: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('orderForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const btn = form.querySelector('.order-submit') as HTMLButtonElement;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '&#10004; ¡Pedido enviado! Te contactaremos pronto.';
+    btn.style.background = '#27AE60';
+    btn.style.borderColor = '#27AE60';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.disabled = false;
+      form.reset();
+    }, 3500);
+  });
+</script>

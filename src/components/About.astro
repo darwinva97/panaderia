@@ -1,0 +1,221 @@
+---
+---
+
+<section class="about" id="nosotros">
+  <div class="container about-inner">
+    <div class="about-visual">
+      <div class="about-image-placeholder">
+        <div class="about-icon-large">&#128104;&#8205;&#127859;</div>
+        <div class="about-pattern"></div>
+      </div>
+      <div class="about-stat-card">
+        <span class="stat-number">38+</span>
+        <span class="stat-label">Anos de tradicion</span>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <span class="about-label">Nuestra Historia</span>
+      <h2 class="about-title">Tres generaciones<br/>horneando con amor</h2>
+      <hr class="section-divider about-divider" />
+
+      <p class="about-text">
+        Todo comenzo en 1985, cuando la abuela Carmen encendio por primera vez
+        su horno de lena en un pequeno local del barrio. Con recetas heredadas
+        de su madre y el sueno de llevar el sabor de casa a cada mesa,
+        <strong>Horno de Mama</strong> nacio como una promesa de calidad y tradicion.
+      </p>
+
+      <p class="about-text">
+        Hoy, tres generaciones despues, seguimos fieles a esos mismos principios:
+        ingredientes frescos y naturales, masa madre cultivada con paciencia,
+        y ese toque especial que solo el amor familiar puede dar. Cada pan,
+        cada pastel, cada galleta lleva consigo una historia de dedicacion.
+      </p>
+
+      <div class="about-values">
+        <div class="about-value">
+          <span class="value-icon">&#127793;</span>
+          <div>
+            <strong>Ingredientes Naturales</strong>
+            <span>Sin conservantes ni aditivos artificiales</span>
+          </div>
+        </div>
+        <div class="about-value">
+          <span class="value-icon">&#128150;</span>
+          <div>
+            <strong>Recetas Familiares</strong>
+            <span>Secretos de tres generaciones</span>
+          </div>
+        </div>
+        <div class="about-value">
+          <span class="value-icon">&#9200;</span>
+          <div>
+            <strong>Frescura Diaria</strong>
+            <span>Horneamos desde las 4 de la manana</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: 6rem 0;
+    background: var(--light);
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-image-placeholder {
+    background: linear-gradient(145deg, var(--accent), var(--primary));
+    border-radius: var(--radius-lg);
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-icon-large {
+    font-size: 5rem;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+
+  .about-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .about-stat-card {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: white;
+    padding: 1.3rem 1.8rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-medium);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    z-index: 3;
+  }
+
+  .stat-number {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: #6B5B50;
+    font-weight: 500;
+  }
+
+  .about-label {
+    display: inline-block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+
+  .about-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+  }
+
+  .about-divider {
+    margin: 1rem 0 1.5rem;
+  }
+
+  .about-text {
+    font-size: 1rem;
+    color: #5C4A40;
+    margin-bottom: 1.2rem;
+    line-height: 1.8;
+  }
+
+  .about-values {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .about-value {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: var(--radius);
+    transition: all var(--transition);
+  }
+
+  .about-value:hover {
+    background: rgba(212, 165, 116, 0.2);
+    transform: translateX(4px);
+  }
+
+  .value-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .about-value strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--dark);
+    margin-bottom: 0.15rem;
+  }
+
+  .about-value span {
+    font-size: 0.85rem;
+    color: #6B5B50;
+  }
+
+  @media (max-width: 768px) {
+    .about {
+      padding: 4rem 0;
+    }
+
+    .about-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-image-placeholder {
+      aspect-ratio: 16 / 10;
+    }
+
+    .about-stat-card {
+      bottom: -1rem;
+      right: 1rem;
+    }
+  }
+</style>
